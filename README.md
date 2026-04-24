@@ -1,33 +1,146 @@
+ # 🧠 Brain Tumor Detection & Segmentation using Deep Learning
 
-- Data source: https://www.kaggle.com/mateuszbuda/lgg-mri-segmentation
-- Clickable link for the full list of startups in AI medical imagery: https://research.aimultiple.com/looking-for-better-medical-imaging-for-early-diagnostic-and-monitoring-contact-the-leading-vendors-here/
+> An advanced Artificial Intelligence project that detects brain tumors from MRI scans and precisely highlights tumor regions using Deep Learning models.
 
-- Feature Extraction and Convolutions: https://setosa.io/ev/image-kernels/
-- CNN Visualization: https://www.cs.ryerson.ca/~aharley/vis/conv/flat.html
+This project combines **Computer Vision**, **Transfer Learning**, and **Medical Image Segmentation** to create a smart healthcare solution that can assist radiologists in faster diagnosis.
 
+---
 
-- Excellent Resource on transfer learning by Dipanjan Sarkar: https://towardsdatascience.com/a-comprehensive-hands-on-guide-to-transfer-learning-with-real-world-applications-in-deep-learning-212bf3b2f27a
-- Article by Jason Brownlee: https://machinelearningmastery.com/transfer-learning-for-deep-learning/
+# 📌 Table of Contents
 
-## Loss function:
+- Introduction  
+- Problem Statement  
+- Why This Project Matters  
+- Objectives  
+- Dataset Information  
+- Technologies Used  
+- Project Pipeline  
+- Model Architectures  
+- Classification Model (ResNet50)  
+- Segmentation Model (ResUNet)  
+- Custom Loss Function  
+- Training Process  
+- Evaluation Metrics  
+- Results  
+- Future Improvements  
+- How to Run Project  
+- Folder Structure  
+- Author  
 
-We need a custom loss function to train this ResUNet.So,  we have used the loss function as it is from https://github.com/nabsabraham/focal-tversky-unet/blob/master/losses.py
+---
 
+# 📖 Introduction
 
-NOW YOU KNOW HOW TO APPLY AI TO DETECT AND LOCALIZE BRAIN TUMORS. THIS IS A GREAT ACHIEVEMENT IN HEALTHCARE.
+Brain tumors are abnormal growths of cells inside the brain. Detecting tumors at an early stage is critical because delayed diagnosis may become life-threatening.
 
-UNDERSTAND THE PROBLEM STATEMENT AND BUSINESS CASE
-IMPORT LIBRARIES AND DATASETS
-PERFORM DATA VISUALIZATION
-Plot 12 randomly selected both MRI image and the corresponding mask 
-UNDERSTAND THE THEORY AND INTUITION BEHIND CONVOLUTIONAL NEURAL NETWORKS AND RESNETS
-TRAIN A CLASSIFIER MODEL TO DETECT IF TUMOR EXISTS OR NOT
-Change the network architecture by adding more/less dense layers
-ASSESS TRAINED MODEL PERFORMANCE
-Print out the classification report 
-UNDERSTAND THE THEORY AND INTUITION BEHIND RESUNET MODELS
-BUILD A SEGMENTATION MODEL TO LOCALIZE TUMOR
-TRAIN A SEGMENTATION RESUNET MODEL TO LOCALIZE TUMOR
-ASSESS TRAINED SEGMENTATION RESUNET MODEL PERFORMANCE
-UNDERSTAND THE THEORY AND INTUITION BEHIND TRANSFER LEARNING
- List the challenges of transfer learning (external research is required)
+Doctors use **MRI (Magnetic Resonance Imaging)** scans to examine the brain. However:
+
+- Manual analysis takes time  
+- Requires experienced radiologists  
+- Human errors may occur  
+- Large hospital workloads slow diagnosis  
+
+To solve this problem, we use **Deep Learning models** that automatically analyze MRI images.
+
+This system can:
+
+✅ Detect whether tumor exists or not  
+✅ Highlight exact tumor area  
+✅ Reduce diagnosis time  
+✅ Support medical professionals
+
+---
+
+# ❗ Problem Statement
+
+Traditional tumor detection depends on manual MRI analysis.
+
+Challenges:
+
+- Complex MRI image patterns  
+- Different tumor shapes and sizes  
+- Low contrast regions  
+- Need accurate localization  
+- Time-consuming manual work
+
+This project builds an AI model that automates the process.
+
+---
+
+# 🎯 Objectives
+
+The main objectives are:
+
+### 1️⃣ Tumor Classification
+
+Determine:
+
+- Tumor Present
+- No Tumor
+
+### 2️⃣ Tumor Segmentation
+
+Locate tumor boundaries using mask prediction.
+
+### 3️⃣ Smart Medical Assistance
+
+Provide faster and reliable results.
+
+---
+
+# 📂 Dataset Information
+
+Dataset used:
+
+**LGG MRI Segmentation Dataset**  
+(Source: Kaggle)
+
+Contains:
+
+- Brain MRI images
+- Corresponding tumor masks
+- Tumor labels
+
+### Example Data:
+
+| MRI Image | Mask |
+|----------|------|
+| Brain Scan | White tumor region |
+
+### Why Masks Important?
+
+Masks tell the model where tumor exists pixel-by-pixel.
+
+---
+
+# 🛠️ Technologies Used
+
+| Technology | Use |
+|----------|------|
+| Python | Main programming language |
+| TensorFlow / Keras | Deep learning framework |
+| NumPy | Numerical operations |
+| Pandas | Dataset handling |
+| OpenCV | Image preprocessing |
+| Matplotlib | Visualization |
+| Scikit-image | MRI image reading |
+
+---
+
+# ⚙️ Complete Project Pipeline
+
+```text
+MRI Image Input
+      ↓
+Preprocessing
+      ↓
+Classification Model
+(Tumor / No Tumor)
+      ↓
+If Tumor Found
+      ↓
+Segmentation Model
+      ↓
+Tumor Mask Output
+      ↓
+Final Result
